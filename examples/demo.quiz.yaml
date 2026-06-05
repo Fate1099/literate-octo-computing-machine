@@ -1,0 +1,34 @@
+title: "General Knowledge"
+shuffle: true
+show_explanation: true
+
+questions:
+  - type: multiple_choice
+    text: "What is the capital of France?"
+    choices:
+      - "London"
+      - "Paris"
+      - "Berlin"
+      - "Madrid"
+    answer: 1
+    explanation: "Paris is the capital and most populous city of France."
+
+  - type: true_false
+    text: "The Earth is flat."
+    answer: false
+    explanation: "The Earth is an oblate spheroid."
+
+  - type: fill_blank
+    text: "The chemical symbol for water is ___."
+    answer: "H2O"
+    explanation: "Water is two hydrogen atoms and one oxygen atom."
+
+  - type: multiple_select
+    text: "Which of these are programming languages?"
+    choices:
+      - "Python"
+      - "HTML"
+      - "Rust"
+      - "TCP/IP"
+    answers: [0, 2]
+    explanation: "HTML is a markup language; TCP/IP is a protocol suite."

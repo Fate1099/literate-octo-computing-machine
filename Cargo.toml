@@ -1,0 +1,23 @@
+[package]
+name = "quizzer"
+version = "0.1.0"
+edition = "2021"
+description = "A simple quiz TUI that reads YAML quiz files"
+license = "MIT"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_yaml_ng = "0.10"          # maintained fork of the deprecated serde_yaml
+ratatui = "0.30"                # crossterm backend enabled by default
+clap = { version = "4", features = ["derive"] }
+rand = "0.8"
+
+[build-dependencies]
+static_vcruntime = "2"          # Windows MSVC only; no-op elsewhere
+
+[profile.release]
+opt-level = "s"     # optimize for size
+lto = true          # link-time optimization
+codegen-units = 1   # better optimization
+strip = true        # strip symbols
+panic = "abort"     # smaller binary, no unwinding tables

@@ -1,0 +1,11 @@
+# Linux: use the musl linker to produce a fully static ELF binary.
+[target.x86_64-unknown-linux-musl]
+linker = "rust-lld"
+
+# Windows MSVC: statically link all CRT components so no DLLs are required.
+[target.'cfg(all(windows, target_env = "msvc"))']
+rustflags = ["-C", "target-feature=+crt-static"]
+
+[target.x86_64-pc-windows-gnu]
+linker = "x86_64-w64-mingw32-gcc"
+rustflags = ["-C", "target-feature=+crt-static"]
